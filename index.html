@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AIDM × RealYou · Sovereign infrastructure strategy session</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
 <style>
   :root {
     --ink: #0a0a0a;
@@ -15,6 +18,9 @@
     --bg: #fafafa;
     --bg-card: #ffffff;
     --bg-quiet: #f5f5f6;
+    --accent: #1b4965;
+    --accent-soft: #cdd9e1;
+    --font-display: "Fraunces", Georgia, "Times New Roman", serif;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -114,10 +120,11 @@
   }
   .section-head .head-main { min-width: 0; }
   .section-head h2 {
-    font-size: 22px;
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.015em;
+    font-family: var(--font-display);
+    font-size: 25px;
+    font-weight: 600;
+    line-height: 1.18;
+    letter-spacing: -0.01em;
     color: var(--ink);
   }
   .section-topic {
@@ -127,16 +134,16 @@
     justify-content: center;
     text-align: right;
     padding: 6px 0 6px 22px;
-    border-left: 3px solid var(--ink);
+    border-left: 3px solid var(--accent);
     white-space: nowrap;
   }
   .section-topic .topic-name {
-    font-family: Arial, sans-serif;
+    font-family: var(--font-display);
     font-weight: 600;
     font-size: 24px;
     line-height: 1.15;
-    letter-spacing: -0.015em;
-    color: var(--ink);
+    letter-spacing: -0.01em;
+    color: var(--accent);
   }
 
   /* ---- Callout ---- */
@@ -179,12 +186,15 @@
   }
   .col-box.emphasis {
     background: var(--bg-card);
-    border: 1px solid var(--ink);
-    border-left: 3px solid var(--ink);
+    border: 1px solid var(--accent);
+    border-left: 3px solid var(--accent);
   }
+  .col-box.emphasis .lane-label,
+  .col-box.emphasis .claim { color: var(--accent); }
   .col-box h4 {
-    font-size: 15px;
-    font-weight: 700;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 600;
     line-height: 1.35;
     color: var(--ink);
     margin-bottom: 14px;
@@ -236,8 +246,9 @@
     margin-bottom: 10px;
   }
   .arch-mini-title {
-    font-size: 14px;
-    font-weight: 700;
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
     line-height: 1.3;
     color: var(--ink);
     margin-bottom: 6px;
@@ -277,8 +288,9 @@
     margin-bottom: 12px;
   }
   .card h4 {
-    font-size: 15px;
-    font-weight: 700;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 600;
     line-height: 1.35;
     color: var(--ink);
     margin-bottom: 10px;
@@ -322,8 +334,9 @@
     margin-bottom: 8px;
   }
   .timeline .head {
-    font-size: 15px;
-    font-weight: 700;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 600;
     line-height: 1.3;
     color: var(--ink);
     margin-bottom: 8px;
@@ -484,14 +497,22 @@
     <li><a href="#part-1">01 Proposal</a></li>
     <li><a href="#part-2">02 Privacy</a></li>
     <li><a href="#part-3">03 How it works</a></li>
-    <li><a href="#part-4">04 Bigger idea</a></li>
-    <li><a href="#part-5">05 The path</a></li>
-    <li><a href="#part-6">06 Next steps</a></li>
+    <li><a href="#part-cost">04 What it costs</a></li>
+    <li><a href="#part-4">05 Bigger idea</a></li>
+    <li><a href="#part-5">06 The path</a></li>
+    <li><a href="#part-6">07 Next steps</a></li>
   </ul>
   <div class="meta">Strategy session · 15th June 2026</div>
 </nav>
 
 <div class="container">
+
+  <!-- ===== Hero ===== -->
+  <section id="hero" style="padding-top:60px;padding-bottom:60px;">
+    <div class="callout-label" style="margin-bottom:18px;">Strategy session</div>
+    <h2 style="font-family:var(--font-display);font-weight:600;font-size:34px;line-height:1.14;letter-spacing:-0.01em;margin-bottom:16px;color:var(--ink);">Your proposal, sharpened.</h2>
+    <p style="font-size:16px;max-width:640px;">You brought a serious, ambitious idea: keep user data sovereign and own the ground it runs on. This session does three things. It shows you where you're right. It rewords the one promise you shouldn't repeat as written. And it makes the case that what you've drawn is worth far more than a single product.</p>
+  </section>
 
   <!-- ===== 01 Proposal ===== -->
   <section id="part-1">
@@ -586,16 +607,50 @@
     </div>
 
     <div class="callout">
-      <div class="callout-label">Owned, not rented</div>
-      <p>The machines live in Switzerland, under some of the strictest privacy law in the world, on infrastructure you own rather than rent. This part matters: a US-owned provider, even one operating in Switzerland, can still be reached by a foreign government order. <strong>Owning the infrastructure, not renting it, is what closes that gap.</strong> Swiss soil alone does not.</p>
+      <div class="callout-label">Owned, not borrowed</div>
+      <p>The machines live in Switzerland, under some of the strictest privacy law in the world. The part that actually matters is who can be ordered to hand your data over. A US-owned provider can be reached by a US court even when its servers sit in Zurich. Keeping the infrastructure under genuine Swiss control is what closes that gap. <strong>Where the data sits matters less than who answers for it.</strong></p>
     </div>
   </section>
 
-  <!-- ===== 04 Bigger idea ===== -->
+  <!-- ===== The honest cost ===== -->
+  <section id="part-cost">
+    <div class="section-head">
+      <div class="head-main">
+        <h2>A button you press, or a building you own.</h2>
+      </div>
+      <div class="section-topic">
+        <div class="topic-name">What it costs</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-label">No soft numbers</div>
+      <p>Running your own AI infrastructure is a business you stand up, not a setting you switch on. It means machines you own or lease, a team keeping them alive around the clock, and real capital spent before the first video ever renders. We'd rather you hear that from us now than discover it later.</p>
+    </div>
+
+    <div class="two-col">
+      <div class="col-box">
+        <div class="lane-label">Renting proven models</div>
+        <p class="claim">Cheap, fast, someone else carries the risk.</p>
+        <p>You pay only for what you use, and the hard problems stay on the vendor's side of the wall. For one product still finding its audience, this wins on every measure that matters today.</p>
+      </div>
+      <div class="col-box emphasis">
+        <div class="lane-label">Owning the foundation</div>
+        <p class="claim">Heavy upfront, and it only earns out at scale.</p>
+        <p>The bill arrives long before the payoff does. Owning makes sense when the volume is large, or when one foundation carries far more than a single app. Hold that second half. It's the whole argument.</p>
+      </div>
+    </div>
+
+    <div class="support">
+      <p>So here's the straight version. If this were only plumbing for RealYou, our advice would be one word: <strong>wait</strong>. The math doesn't close for one video product, and renting beats building until the numbers are much bigger. The reason this becomes worth doing isn't on this page. It's on the next one.</p>
+    </div>
+  </section>
+
+  <!-- ===== 05 Bigger idea ===== -->
   <section id="part-4">
     <div class="section-head">
       <div class="head-main">
-        <h2>Bigger than RealYou.</h2>
+        <h2>One foundation. Every business you own can stand on it.</h2>
       </div>
       <div class="section-topic">
         <div class="topic-name">The bigger idea</div>
@@ -603,35 +658,35 @@
     </div>
 
     <div class="callout">
-      <div class="callout-label">The framing</div>
-      <p>The people behind family offices and private holdings are now targeted directly. Attackers use AI to impersonate, they go after deal data, and these operations are usually less defended than a bank. A sovereign base you own turns that weakness into a structural advantage. <strong>One investment serves many tenants.</strong></p>
+      <div class="callout-label">The turn</div>
+      <p>Here's where the cost stops looking heavy. What you sketched isn't a video pipeline with privacy bolted on. It's a private foundation. And you already run the kind of businesses that would be glad to stand on it: companies and financing spread across several countries, all of them generating data you'd never want sitting on somebody else's servers. Build the ground once, and many parts of your world share it. <strong>One investment, many tenants.</strong> That's what turns a steep number into a shrewd one.</p>
     </div>
 
     <div class="card-grid">
       <div class="card">
         <div class="card-num">01</div>
-        <h4>A private home for deal data</h4>
-        <p>Confidential financing, investor, and deal documents processed and kept under Swiss law, beyond the reach of a foreign government order. The data nobody wants sitting on a US provider's servers.</p>
+        <h4>A home for your most sensitive data</h4>
+        <p>Confidential financing, investor, and deal documents kept and worked on under Swiss law, on ground you control. The material you'd never hand to an outside server finally has somewhere to live.</p>
       </div>
       <div class="card">
         <div class="card-num">02</div>
-        <h4>Private AI assistants for your companies</h4>
-        <p>Analyze sensitive material like contracts, due diligence, and board packs without that data ever leaving infrastructure you control. No outside AI vendor ever sees it.</p>
+        <h4>Private AI that never phones home</h4>
+        <p>Put AI to work on contracts, due diligence, and board packs, the real material, without a word of it leaving infrastructure you own. No outside vendor ever reads a line.</p>
       </div>
       <div class="card">
         <div class="card-num">03</div>
-        <h4>One home for cross-border data</h4>
-        <p>A single Swiss-protected place for regulated data across the countries you operate in. One set of rules to answer to instead of many.</p>
+        <h4>One set of rules, not many</h4>
+        <p>A single Swiss-protected home for regulated data across every country you operate in. One standard to answer to instead of a different one in each jurisdiction.</p>
       </div>
       <div class="card">
         <div class="card-num">04</div>
-        <h4>RealYou as one tenant</h4>
-        <p>The video product shares the same secure base instead of paying to build its own. The cost stops looking like plumbing for one app and starts looking like a foundation.</p>
+        <h4>RealYou moves in as a tenant</h4>
+        <p>The video product rents a room in the house instead of building its own. Same secure ground, shared cost. The plumbing for one app becomes the floor under all of them.</p>
       </div>
     </div>
   </section>
 
-  <!-- ===== 05 The path ===== -->
+  <!-- ===== 06 The path ===== -->
   <section id="part-5">
     <div class="section-head">
       <div class="head-main">
@@ -673,7 +728,7 @@
     </div>
   </section>
 
-  <!-- ===== 06 Next steps ===== -->
+  <!-- ===== 07 Next steps ===== -->
   <section id="part-6">
     <div class="section-head">
       <div class="head-main">
@@ -695,6 +750,11 @@
         </thead>
         <tbody>
           <tr>
+            <td>Decide whether the foundation track is worth funding as its own project</td>
+            <td><strong>Mark / RealYou</strong></td>
+            <td>This session</td>
+          </tr>
+          <tr>
             <td>Reword the public privacy language into the claim we can stand behind</td>
             <td><strong>AIDM</strong></td>
             <td>Next step</td>
@@ -702,7 +762,7 @@
           <tr>
             <td>Design a passphrase recovery approach that keeps the promise intact</td>
             <td><strong>AIDM</strong></td>
-            <td>Open</td>
+            <td>On approval</td>
           </tr>
           <tr>
             <td>Add protection for the finished video to the privacy design</td>
@@ -712,7 +772,7 @@
           <tr>
             <td>Scope one internal use case to prove the sovereign foundation</td>
             <td><strong>AIDM</strong></td>
-            <td>Open</td>
+            <td>On approval</td>
           </tr>
           <tr>
             <td>Keep RealYou moving on its current track</td>
