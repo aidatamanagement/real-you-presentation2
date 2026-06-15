@@ -314,6 +314,8 @@
     border-right: 1px solid var(--line);
     position: relative;
   }
+  .timeline .point:not(:first-child) { padding-left: 24px; }
+  .timeline .point:not(:first-child)::before { left: 24px; }
   .timeline .point:last-child { border-right: none; padding-right: 0; }
   .timeline .point::before {
     content: "";
@@ -423,6 +425,75 @@
   tbody td:first-child { color: var(--ink); }
   tbody td strong { color: var(--ink); }
 
+  /* ---- Cost chart ---- */
+  .cost-chart {
+    background: var(--bg-quiet);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 26px 28px 22px;
+    margin-bottom: 20px;
+  }
+  .cost-chart-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--ink-3);
+    margin-bottom: 18px;
+  }
+  .cost-chart svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .cost-chart .axis-line { stroke: var(--line); stroke-width: 1; }
+  .cost-chart .rent-line {
+    fill: none;
+    stroke: var(--ink-4);
+    stroke-width: 2;
+  }
+  .cost-chart .owned-line {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+  }
+  .cost-chart .crossover-line {
+    stroke: var(--ink-3);
+    stroke-width: 1;
+    stroke-dasharray: 4 4;
+  }
+  .cost-chart .crossover-dot {
+    fill: var(--accent);
+  }
+  .cost-chart .axis-text {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    fill: var(--ink-3);
+  }
+  .cost-chart .axis-text-arrow {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    fill: var(--ink-4);
+  }
+  .cost-chart .line-label {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .cost-chart .line-label.rent { fill: var(--ink-4); }
+  .cost-chart .line-label.owned { fill: var(--accent); }
+  .cost-chart .crossover-text {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    fill: var(--accent);
+  }
+
   /* ---- Footer ---- */
   footer {
     padding: 8px 24px 0;
@@ -466,6 +537,8 @@
       border-top: 2px solid var(--ink);
       padding: 22px 0 14px;
     }
+    .timeline .point:not(:first-child) { padding-left: 0; }
+    .timeline .point:not(:first-child)::before { left: 0; }
     .checklist { grid-template-columns: 1fr; }
   }
 
@@ -494,15 +567,15 @@
 <nav class="top-nav" aria-label="Section navigation">
   <div class="brand">AIDM <span>×</span> RealYou</div>
   <ul class="menu">
-    <li><a href="#part-1">01 Proposal</a></li>
-    <li><a href="#part-2">02 Privacy</a></li>
-    <li><a href="#part-3">03 How it works</a></li>
-    <li><a href="#part-cost">04 What it costs</a></li>
-    <li><a href="#part-4">05 Bigger idea</a></li>
-    <li><a href="#part-5">06 The path</a></li>
-    <li><a href="#part-6">07 Next steps</a></li>
+    <li><a href="#part-1">Proposal</a></li>
+    <li><a href="#part-2">Privacy</a></li>
+    <li><a href="#part-3">How it works</a></li>
+    <li><a href="#part-cost">What it costs</a></li>
+    <li><a href="#part-4">Bigger idea</a></li>
+    <li><a href="#part-5">The path</a></li>
+    <li><a href="#part-6">Next steps</a></li>
   </ul>
-  <div class="meta">Strategy session · 15th June 2026</div>
+  <div class="meta">Strategy session · June 2026</div>
 </nav>
 
 <div class="container">
@@ -511,7 +584,7 @@
   <section id="hero" style="padding-top:60px;padding-bottom:60px;">
     <div class="callout-label" style="margin-bottom:18px;">Strategy session</div>
     <h2 style="font-family:var(--font-display);font-weight:600;font-size:34px;line-height:1.14;letter-spacing:-0.01em;margin-bottom:16px;color:var(--ink);">Your proposal, sharpened.</h2>
-    <p style="font-size:16px;max-width:640px;">You brought a serious, ambitious idea: keep user data sovereign and own the ground it runs on. This session does three things. It shows you where you're right. It rewords the one promise you shouldn't repeat as written. And it makes the case that what you've drawn is worth far more than a single product.</p>
+    <p style="font-size:16px;max-width:640px;">You brought a serious, ambitious idea: keep user data sovereign and own the ground it runs on. This session does three things. It shows you where you're right. It fix the one claim we can't actually promise. And it makes the case that what you've drawn is worth far more than a single product.</p>
   </section>
 
   <!-- ===== 01 Proposal ===== -->
@@ -539,7 +612,7 @@
   <section id="part-2">
     <div class="section-head">
       <div class="head-main">
-        <h2>One promise to reword before you repeat it to anyone.</h2>
+        <h2>One promise to reword.</h2>
       </div>
       <div class="section-topic">
         <div class="topic-name">Privacy promise</div>
@@ -562,7 +635,7 @@
 
     <div class="callout">
       <div class="callout-label">Recommendation</div>
-      <p>We never store anything we can read, and we control exactly where your data lives and for how long. <strong>Say this one with total confidence.</strong> We just won't let you say one you'd have to walk back.</p>
+      <p>We never store anything we can read, and we control exactly where your data lives and for how long. <strong>We can say this one with total confidence.</strong></p>
     </div>
   </section>
 
@@ -608,7 +681,7 @@
 
     <div class="callout">
       <div class="callout-label">Owned, not borrowed</div>
-      <p>The machines live in Switzerland, under some of the strictest privacy law in the world. The part that actually matters is who can be ordered to hand your data over. A US-owned provider can be reached by a US court even when its servers sit in Zurich. Keeping the infrastructure under genuine Swiss control is what closes that gap. <strong>Where the data sits matters less than who answers for it.</strong></p>
+      <p>The machines live in Switzerland, under some of the strictest privacy law in the world. The part that actually matters is who can be ordered to hand your data over. A US-owned provider can be reached by a US court even when its servers sit in Zurich. Keeping the infrastructure under genuine Swiss control is what closes that gap. <strong>Where the data sits matters less than who answers for it. The Swiss providers you named (Xelon, Datawire) are Swiss-controlled, which is precisely what keeps the data out of foreign reach. ps: Exoscale is Austrian and Servinga German.</strong></p>
     </div>
   </section>
 
@@ -616,7 +689,7 @@
   <section id="part-cost">
     <div class="section-head">
       <div class="head-main">
-        <h2>A button you press, or a building you own.</h2>
+        <h2>The more you grow, the cheaper each video gets.</h2>
       </div>
       <div class="section-topic">
         <div class="topic-name">What it costs</div>
@@ -624,25 +697,45 @@
     </div>
 
     <div class="callout">
-      <div class="callout-label">No soft numbers</div>
-      <p>Running your own AI infrastructure is a business you stand up, not a setting you switch on. It means machines you own or lease, a team keeping them alive around the clock, and real capital spent before the first video ever renders. We'd rather you hear that from us now than discover it later.</p>
+      <div class="callout-label">What scale unlocks</div>
+      <p>Owning the infrastructure means one large cost paid <strong>once</strong> to own the capacity outright. After that, every additional video runs on ground that is already yours. The more volume you push through it, the thinner that one fixed cost spreads, so the cost per video keeps falling as you grow. Growth is exactly what makes the investment pay off.</p>
     </div>
 
-    <div class="two-col">
-      <div class="col-box">
-        <div class="lane-label">Renting proven models</div>
-        <p class="claim">Cheap, fast, someone else carries the risk.</p>
-        <p>You pay only for what you use, and the hard problems stay on the vendor's side of the wall. For one product still finding its audience, this wins on every measure that matters today.</p>
-      </div>
-      <div class="col-box emphasis">
-        <div class="lane-label">Owning the foundation</div>
-        <p class="claim">Heavy upfront, and it only earns out at scale.</p>
-        <p>The bill arrives long before the payoff does. Owning makes sense when the volume is large, or when one foundation carries far more than a single app. Hold that second half. It's the whole argument.</p>
-      </div>
+    <div class="cost-chart">
+      <div class="cost-chart-label">Cost per video as volume grows</div>
+      <svg viewBox="0 0 720 380" role="img" aria-label="A chart showing cost per video against volume. The rent line slopes gently upward, cheaper at low volume and dearer at scale. The owned line starts high, drops steeply, crosses below the rent line, then levels off to a steady low cost as volume rises.">
+        <!-- Axes -->
+        <line class="axis-line" x1="80" y1="30" x2="80" y2="300"></line>
+        <line class="axis-line" x1="80" y1="300" x2="680" y2="300"></line>
+
+        <!-- Rent line: rises gently, cheaper at low volume, dearer at scale -->
+        <path class="rent-line" d="M 80 165 L 680 120"></path>
+
+        <!-- Owned line: hero, starts high, dives, then settles to a steady floor (fixed datacenter cost) -->
+        <path class="owned-line" d="M 80 55 C 150 120, 230 145, 300 148 C 400 168, 470 225, 560 235 C 610 240, 645 241, 680 241"></path>
+
+        <!-- Crossover marker -->
+        <line class="crossover-line" x1="300" y1="148" x2="300" y2="300"></line>
+        <circle class="crossover-dot" cx="300" cy="148" r="4.5"></circle>
+        <text class="crossover-text" x="313" y="116">this is where owning pulls ahead</text>
+
+        <!-- Line labels -->
+        <text class="line-label rent" x="560" y="112">Rent</text>
+        <text class="line-label owned" x="556" y="222">Owned</text>
+
+        <!-- Y axis label -->
+        <text class="axis-text" transform="translate(28 230) rotate(-90)">Cost per video</text>
+        <text class="axis-text-arrow" transform="translate(46 60) rotate(-90)">Higher</text>
+
+        <!-- X axis label -->
+        <text class="axis-text" x="380" y="345" text-anchor="middle">Volume of videos generated</text>
+        <text class="axis-text-arrow" x="86" y="320">Low</text>
+        <text class="axis-text-arrow" x="674" y="320" text-anchor="end">High</text>
+      </svg>
     </div>
 
     <div class="support">
-      <p>So here's the straight version. If this were only plumbing for RealYou, our advice would be one word: <strong>wait</strong>. The math doesn't close for one video product, and renting beats building until the numbers are much bigger. The reason this becomes worth doing isn't on this page. It's on the next one.</p>
+      <p>Rent climbs as you grow, you keep paying a vendor's price on every video, and the bill only swells with volume. Owned starts higher, dives, then settles into a low, steady cost per video, past the crossing point it stays cheaper and the gap only widens with scale.</p>
     </div>
   </section>
 
@@ -659,24 +752,24 @@
 
     <div class="callout">
       <div class="callout-label">The turn</div>
-      <p>Here's where the cost stops looking heavy. What you sketched isn't a video pipeline with privacy bolted on. It's a private foundation. And you already run the kind of businesses that would be glad to stand on it: companies and financing spread across several countries, all of them generating data you'd never want sitting on somebody else's servers. Build the ground once, and many parts of your world share it. <strong>One investment, many tenants.</strong> That's what turns a steep number into a shrewd one.</p>
+      <p>Here's where the cost stops looking heavy. What you sketched isn't a video pipeline with privacy bolted on. It's a private foundation. And a foundation can hold more than one thing. Once it exists, other workloads can run on the same secure ground without paying to build it again. <strong>Build it once, run many things on it.</strong> That's what turns a steep number into a shrewd one.</p>
     </div>
 
     <div class="card-grid">
       <div class="card">
         <div class="card-num">01</div>
         <h4>A home for your most sensitive data</h4>
-        <p>Confidential financing, investor, and deal documents kept and worked on under Swiss law, on ground you control. The material you'd never hand to an outside server finally has somewhere to live.</p>
+        <p>The documents and data too sensitive to sit on someone else's servers, kept and worked on under Swiss law, on ground you control. The things you'd never hand to an outside platform finally have somewhere to live.</p>
       </div>
       <div class="card">
         <div class="card-num">02</div>
         <h4>Private AI that never phones home</h4>
-        <p>Put AI to work on contracts, due diligence, and board packs, the real material, without a word of it leaving infrastructure you own. No outside vendor ever reads a line.</p>
+        <p>Put AI to work on your most sensitive material, the documents and decisions you can't expose, without a word of it leaving infrastructure you own. No outside vendor ever reads a line.</p>
       </div>
       <div class="card">
         <div class="card-num">03</div>
         <h4>One set of rules, not many</h4>
-        <p>A single Swiss-protected home for regulated data across every country you operate in. One standard to answer to instead of a different one in each jurisdiction.</p>
+        <p>A single Swiss-protected home for regulated data that crosses borders. One standard to meet instead of a patchwork of rules in every jurisdiction.</p>
       </div>
       <div class="card">
         <div class="card-num">04</div>
@@ -719,11 +812,11 @@
     <div class="checklist">
       <div class="checklist-item">
         <div class="checklist-icon" aria-hidden="true">&#10003;</div>
-        <div class="checklist-text"><strong>Recovery.</strong> Built exactly as proposed, a user who forgets their passphrase loses their data for good, with no way for anyone to get it back. For a paid consumer subscription, that is a hard tradeoff. We need a recovery design that does not quietly break the privacy promise.</div>
+        <div class="checklist-text"><strong>Recovery.</strong> Built exactly as proposed, a user who forgets their passphrase loses their data for good. For a paid subscription, that is too fragile. The fix is a personal recovery key: at signup each user gets a one-time code they keep safely on their own. It can restore access if the passphrase is lost, and because it lives with the user and never on our servers, it solves the problem without giving us the ability to read their data.</div>
       </div>
       <div class="checklist-item">
         <div class="checklist-icon" aria-hidden="true">&#10003;</div>
-        <div class="checklist-text"><strong>The finished video.</strong> It carries the user's actual face, so it is the most sensitive item of all. The privacy design has to protect the output as carefully as the inputs. The proposal is mostly silent here, and this is the part users will care about most.</div>
+        <div class="checklist-text"><strong>The finished video.</strong> It carries the user's actual face, so it is the most sensitive item of all. The proposal is mostly silent here. Our approach is to protect the output exactly like the inputs, encrypted and under the user's control, with clear limits on how long it is kept. The thing users care about most gets the strongest protection.</div>
       </div>
     </div>
   </section>
@@ -751,33 +844,18 @@
         <tbody>
           <tr>
             <td>Decide whether the foundation track is worth funding as its own project</td>
-            <td><strong>Mark / RealYou</strong></td>
-            <td>This session</td>
+            <td><strong>RealYou</strong></td>
+            <td>Next week</td>
           </tr>
           <tr>
-            <td>Reword the public privacy language into the claim we can stand behind</td>
+            <td>Core encryption work, protecting user inputs</td>
             <td><strong>AIDM</strong></td>
-            <td>Next step</td>
+            <td>In progress as part of RealYou</td>
           </tr>
           <tr>
-            <td>Design a passphrase recovery approach that keeps the promise intact</td>
+            <td>Send a full proposal</td>
             <td><strong>AIDM</strong></td>
-            <td>On approval</td>
-          </tr>
-          <tr>
-            <td>Add protection for the finished video to the privacy design</td>
-            <td><strong>AIDM</strong></td>
-            <td>Open</td>
-          </tr>
-          <tr>
-            <td>Scope one internal use case to prove the sovereign foundation</td>
-            <td><strong>AIDM</strong></td>
-            <td>On approval</td>
-          </tr>
-          <tr>
-            <td>Keep RealYou moving on its current track</td>
-            <td><strong>AIDM</strong></td>
-            <td>In progress</td>
+            <td>Week after approval</td>
           </tr>
         </tbody>
       </table>
@@ -786,8 +864,7 @@
 
   <footer>
     <div class="footer-brand">AIDM <span>×</span> RealYou</div>
-    <div class="footer-line">Sovereign infrastructure strategy session, 15th June 2026</div>
-    <div class="footer-credit">Prepared by the AIDM team · Presented by Diego Santos</div>
+    <div class="footer-line">Sovereign infrastructure strategy session, June 2026</div>
   </footer>
 
 </div>
